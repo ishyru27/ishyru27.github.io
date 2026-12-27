@@ -1,13 +1,3 @@
-// Todo el contenido del portafolio se edita aquí.
-
-export type Project = {
-  name: string
-  summary: string
-  detail: string
-  tech: string[]
-  url: string
-}
-
 export type Job = {
   company: string
   role: string
@@ -32,8 +22,6 @@ export const profile = {
   github: 'https://github.com/ishyru27',
   linkedin: 'https://www.linkedin.com/in/luiscarvajal-dev/',
 }
-
-const repo = (name: string) => `${profile.github}/${name}`
 
 export const featured = {
   name: 'Matchpoint',
@@ -74,17 +62,6 @@ export const vision = {
   ],
   note: 'Capturas de la app en un emulador, con una cancha de prueba dibujada.',
 }
-
-export const projects: Project[] = [
-  {
-    name: 'api-pharmacy',
-    summary: 'Encuentra la farmacia más cercana a un paciente',
-    detail:
-      'Recibe la latitud y longitud del paciente y devuelve la farmacia más próxima. También permite dar de alta farmacias.',
-    tech: ['Java 11', 'Spring Boot', 'JPA', 'H2', 'OpenAPI'],
-    url: repo('api-pharmacy'),
-  },
-]
 
 export const skills = [
   { area: 'Backend', items: ['Java y Spring Boot', 'Go', 'Node.js y TypeScript', 'NestJS y Express', 'REST y GraphQL'] },

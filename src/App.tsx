@@ -1,5 +1,4 @@
-import { NearestPharmacy } from './components/NearestPharmacy'
-import { courses, experience, featured, profile, projects, skills, vision } from './data/profile'
+import { courses, experience, featured, profile, skills, vision } from './data/profile'
 
 export default function App() {
   return (
@@ -16,7 +15,6 @@ export default function App() {
       <main>
         <section className="hero" id="inicio">
           <div className="pitch">
-            <img className="photo" src={profile.photo} alt="Luis Carvajal" width="480" height="480" />
             <h1>{profile.headline}</h1>
             <p>{profile.intro}</p>
             <p>{profile.location}</p>
@@ -25,7 +23,7 @@ export default function App() {
               <a className="button plain" href={profile.github}>GitHub</a>
             </div>
           </div>
-          <NearestPharmacy />
+          <img className="photo" src={profile.photo} alt="Luis Carvajal" width="800" height="800" />
         </section>
 
         <section className="band" id="experiencia">
@@ -84,22 +82,6 @@ export default function App() {
             ))}
             <p className="tech">{vision.note}</p>
           </div>
-        </section>
-
-        <section className="band">
-          <h2>Otro proyecto</h2>
-          <ul className="rows">
-            {projects.map((p) => (
-              <li key={p.name}>
-                <h3>{p.summary}</h3>
-                <div>
-                  <p>{p.detail}</p>
-                  <p className="tech">{p.tech.join(', ')}</p>
-                </div>
-                <a href={p.url}>{p.name}</a>
-              </li>
-            ))}
-          </ul>
         </section>
 
         <section className="band tools" id="tecnologias">
