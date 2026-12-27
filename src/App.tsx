@@ -1,108 +1,106 @@
+import { Nav } from './Nav'
 import { courses, experience, featured, profile, skills, vision } from './data/profile'
 
 export default function App() {
   return (
     <>
-      <header className="top">
-        <a className="brand" href="#inicio">{profile.name}</a>
-        <nav aria-label="Principal">
-          <a href="#experiencia">Experiencia</a>
-          <a href="#proyectos">Proyectos</a>
-          <a href="#contacto">Contacto</a>
-        </nav>
-      </header>
-
+      <Nav />
       <main>
         <section className="hero" id="inicio">
+          <h1>
+            <span><b>{profile.firstName}</b></span> <span><b>{profile.lastName}</b></span>
+          </h1>
+          <img className="portrait" src={profile.photo} alt="" width="800" height="668" />
           <div className="pitch">
-            <h1>{profile.headline}</h1>
+            <p className="lead">{profile.headline}</p>
             <p>{profile.intro}</p>
-            <p>{profile.location}</p>
             <div className="actions">
-              <a className="button" href="#experiencia">Ver experiencia</a>
-              <a className="button plain" href={profile.github}>GitHub</a>
+              <a className="button" href="#proyectos">Ver proyectos</a>
+              <a className="button plain" href={profile.linkedin}>LinkedIn</a>
             </div>
           </div>
-          <img className="photo" src={profile.photo} alt="Luis Carvajal" width="800" height="800" />
         </section>
 
-        <section className="band" id="experiencia">
+        <section className="band experience" id="experiencia">
           <h2>Experiencia</h2>
-          <ul className="rows">
+          <ol>
             {experience.map((j) => (
-              <li key={j.company}>
-                <div>
-                  <h3>{j.company}</h3>
-                  <p>{j.role}</p>
-                </div>
-                <div>
-                  {j.summary && <p>{j.summary}</p>}
-                  {j.tech.length > 0 && <p className="tech">{j.tech.join(', ')}</p>}
-                </div>
-                <p className="period">{j.period}</p>
+              <li key={j.company} className="rise">
+                <p className="soft">{j.period}</p>
+                <h3>{j.company}</h3>
+                <p className="role">{j.role}</p>
+                <p>{j.summary}</p>
+                <ul className="tags">{j.tech.map((t) => <li key={t}>{t}</li>)}</ul>
               </li>
             ))}
-          </ul>
+          </ol>
         </section>
 
-        <section className="band featured" id="proyectos">
-          <div className="featured-top">
-            <div>
+        <div id="proyectos">
+          <section className="band featured">
+            <div className="split">
               <h2>{featured.name}</h2>
-              <p className="lead">{featured.summary}</p>
-              <p>{featured.detail}</p>
-              <a className="button" href={featured.url}>Visitar Matchpoint</a>
+              <div>
+                <p className="lead">{featured.summary}</p>
+                <p>{featured.detail}</p>
+                <a className="button" href={featured.url}>Visitar Matchpoint</a>
+              </div>
             </div>
-            <img src={featured.image} alt={featured.imageAlt} width="1440" height="750" loading="lazy" />
-          </div>
-          <ul>
-            {featured.parts.map((part) => (
-              <li key={part.name}>
-                <h3>{part.name}</h3>
-                <p>{part.detail}</p>
-                <p className="tech">{part.tech.join(', ')}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
+            <a className="stage" href={featured.url} tabIndex={-1} aria-hidden="true">
+              <img src={featured.image} alt="" width="1440" height="750" loading="lazy" />
+            </a>
+            <ul className="parts">
+              {featured.parts.map((part) => (
+                <li key={part.name} className="rise">
+                  <h3>{part.name}</h3>
+                  <p>{part.detail}</p>
+                  <ul className="tags">{part.tech.map((t) => <li key={t}>{t}</li>)}</ul>
+                </li>
+              ))}
+            </ul>
+          </section>
 
-        <section className="band vision">
-          <div>
-            <h2>{vision.name}</h2>
-            <p className="lead">{vision.summary}</p>
-            <p>{vision.detail}</p>
-            <p className="tech">{vision.tech.join(', ')}</p>
-          </div>
-          <div className="shots">
-            {vision.shots.map((s) => (
-              <figure key={s.src}>
-                <img src={s.src} alt={`Tennis Vision: ${s.caption.toLowerCase()}`} width="540" height="1200" loading="lazy" />
-                <figcaption>{s.caption}</figcaption>
-              </figure>
-            ))}
-            <p className="tech">{vision.note}</p>
-          </div>
-        </section>
+          <section className="vision">
+            <div className="pin band">
+              <div>
+                <h2>{vision.name}</h2>
+                <p className="lead">{vision.summary}</p>
+                <p>{vision.detail}</p>
+                <ul className="tags">{vision.tech.map((t) => <li key={t}>{t}</li>)}</ul>
+                <p className="soft note">{vision.note}</p>
+              </div>
+              <div className="phone">
+                {vision.shots.map((s) => (
+                  <figure key={s.src}>
+                    <img src={s.src} alt={`Tennis Vision: ${s.caption.toLowerCase()}`} width="540" height="1200" loading="lazy" />
+                    <figcaption>{s.caption}</figcaption>
+                  </figure>
+                ))}
+                <span className="scan" />
+              </div>
+            </div>
+          </section>
+        </div>
 
         <section className="band tools" id="tecnologias">
           <h2>Tecnologías</h2>
           <dl>
             {skills.map((s) => (
-              <div key={s.area}>
+              <div key={s.area} className="rise">
                 <dt>{s.area}</dt>
-                {s.items.map((item) => <dd key={item}>{item}</dd>)}
+                <dd>{s.items.join(', ')}</dd>
               </div>
             ))}
           </dl>
         </section>
 
-        <section className="band" id="formacion">
+        <section className="band courses">
           <h2>Cursos</h2>
-          <ul className="courses">
+          <ul>
             {courses.map((c) => (
               <li key={c.name}>
-                <h3>{c.name}</h3>
-                <p>{c.school}, {c.year}</p>
+                <span>{c.name}</span>
+                <span className="soft">{c.school}, {c.year}</span>
               </li>
             ))}
           </ul>
@@ -111,11 +109,11 @@ export default function App() {
 
       <footer className="band contact" id="contacto">
         <h2>Hablemos</h2>
-        <p>Escríbeme por LinkedIn o mira el código en GitHub.</p>
-        <div className="actions">
-          <a className="button" href={profile.linkedin}>LinkedIn</a>
-          <a className="button plain" href={profile.github}>GitHub</a>
+        <div className="big-links">
+          <a href={profile.linkedin}><span>LinkedIn</span></a>
+          <a href={profile.github}><span>GitHub</span></a>
         </div>
+        <p className="soft">{profile.location}</p>
       </footer>
     </>
   )

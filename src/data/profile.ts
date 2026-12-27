@@ -13,8 +13,9 @@ export type Course = {
 }
 
 export const profile = {
-  name: 'Luis Carvajal',
-  photo: '/luis-carvajal.jpg',
+  firstName: 'Luis',
+  lastName: 'Carvajal',
+  photo: '/luis-carvajal.webp',
   location: 'Buenos Aires, Argentina',
   headline: 'Full-stack engineer con React, Java, Go y Node.js',
   intro:
