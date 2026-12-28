@@ -18,8 +18,10 @@ export const profile = {
   photo: '/luis-carvajal.webp',
   location: 'Buenos Aires, Argentina',
   headline: 'Full-stack engineer con React, Java, Go y Node.js',
-  intro:
-    'Construyo interfaces web, microfrontends y APIs. He trabajado en productos de inversión en Ualá y en una plataforma interna de atención al cliente para Claro. También desarrollo Matchpoint, una plataforma para clubes de tenis y pádel.',
+  intro: [
+    'En Ualá respondí por el frontend de funciones de inversión, desde la integración con los equipos de Go hasta las fallas en producción. Antes trabajé tres años en el portal con el que el soporte de Claro atiende a sus clientes.',
+    'Hoy construyo Matchpoint de punta a punta: API, web y app móvil para clubes de tenis y pádel.',
+  ],
   github: 'https://github.com/ishyru27',
   linkedin: 'https://www.linkedin.com/in/luiscarvajal-dev/',
 }
@@ -35,19 +37,21 @@ export const featured = {
   parts: [
     {
       name: 'Backend',
-      detail: 'API serverless en Go, con pruebas y despliegue automatizados.',
-      tech: ['Go', 'AWS Lambda', 'DynamoDB', 'SQS', 'Cognito'],
+      detail: 'API propia, con pruebas y despliegue automatizados.',
     },
     {
       name: 'Web',
       detail: 'Paneles separados para el club, el profesor, el jugador y el personal.',
-      tech: ['Next.js', 'TypeScript', 'TanStack Query', 'Tailwind CSS'],
     },
     {
       name: 'App móvil',
       detail: 'Búsqueda de rivales por nivel, partidos, chat y ranking.',
-      tech: ['React Native', 'Expo', 'TypeScript'],
     },
+  ],
+  shots: [
+    { src: '/matchpoint-app-inicio.jpg', caption: 'Inicio' },
+    { src: '/matchpoint-app-red.jpg', caption: 'Amigos y rivales' },
+    { src: '/matchpoint-app-club.jpg', caption: 'Canchas de un club' },
   ],
 }
 

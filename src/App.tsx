@@ -13,7 +13,7 @@ export default function App() {
           <img className="portrait" src={profile.photo} alt="" width="800" height="668" />
           <div className="pitch">
             <p className="lead">{profile.headline}</p>
-            <p>{profile.intro}</p>
+            {profile.intro.map((p) => <p key={p}>{p}</p>)}
             <div className="actions">
               <a className="button" href="#proyectos">Ver proyectos</a>
               <a className="button plain" href={profile.linkedin}>LinkedIn</a>
@@ -43,7 +43,7 @@ export default function App() {
               <div>
                 <p className="lead">{featured.summary}</p>
                 <p>{featured.detail}</p>
-                <a className="button" href={featured.url}>Visitar Matchpoint</a>
+                <a className="button" href={featured.url}>Visitar usematchpoint.com</a>
               </div>
             </div>
             <a className="stage" href={featured.url} tabIndex={-1} aria-hidden="true">
@@ -54,10 +54,17 @@ export default function App() {
                 <li key={part.name} className="rise">
                   <h3>{part.name}</h3>
                   <p>{part.detail}</p>
-                  <ul className="tags">{part.tech.map((t) => <li key={t}>{t}</li>)}</ul>
                 </li>
               ))}
             </ul>
+            <div className="screens">
+              {featured.shots.map((s) => (
+                <figure key={s.src}>
+                  <img src={s.src} alt={`App de Matchpoint: ${s.caption.toLowerCase()}`} width="640" height="1391" loading="lazy" />
+                  <figcaption>{s.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
           </section>
 
           <section className="vision">
