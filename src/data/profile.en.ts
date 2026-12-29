@@ -122,9 +122,7 @@ export const en: Content = {
   ui: {
     nav: { inicio: 'Home', experiencia: 'Experience', proyectos: 'Projects', 'sobre-mi': 'About me', contacto: 'Contact' },
     navLabel: 'Main',
-    settings: 'Language and appearance',
-    toDark: 'Switch to dark mode',
-    toLight: 'Switch to light mode',
+    settings: 'Language',
     titles: { inicio: 'Luis Carvajal Salazar', 'sobre-mi': 'About me | Luis Carvajal Salazar' },
     experience: 'Experience',
     technologies: 'Technologies',

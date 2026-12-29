@@ -3,9 +3,7 @@ import { es } from './data/profile'
 import { en } from './data/profile.en'
 
 export type Lang = 'es' | 'en'
-export type Theme = 'light' | 'dark'
 
-const system = matchMedia('(prefers-color-scheme: dark)')
 const listeners = new Set<() => void>()
 
 // Sin permiso para guardar (navegación privada), la elección dura lo que dura la página
@@ -21,31 +19,17 @@ if (fromLink) {
   history.replaceState(null, '', location.pathname + location.hash)
 }
 let lang: Lang = fromLink ?? pick<Lang>(read('lang'), ['es', 'en']) ?? (navigator.language.startsWith('es') ? 'es' : 'en')
-let theme = pick<Theme>(read('theme'), ['light', 'dark'])
 
 function subscribe(listener: () => void) {
   listeners.add(listener)
-  system.addEventListener('change', listener)
-  return () => {
-    listeners.delete(listener)
-    system.removeEventListener('change', listener)
-  }
+  return () => { listeners.delete(listener) }
 }
-const notify = () => listeners.forEach((l) => l())
 
 export function setLang(next: Lang) {
   lang = next
   save('lang', next)
-  notify()
-}
-
-export function setTheme(next: Theme) {
-  theme = next
-  save('theme', next)
-  document.documentElement.dataset.theme = next
-  notify()
+  listeners.forEach((l) => l())
 }
 
 export const useLang = () => useSyncExternalStore(subscribe, () => lang)
-export const useTheme = () => useSyncExternalStore(subscribe, () => theme ?? (system.matches ? 'dark' : 'light'))
 export const useContent = () => (useLang() === 'en' ? en : es)

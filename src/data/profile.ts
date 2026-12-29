@@ -134,9 +134,7 @@ export const experience: Job[] = [
 export const ui = {
   nav: { inicio: 'Inicio', experiencia: 'Experiencia', proyectos: 'Proyectos', 'sobre-mi': 'Sobre mí', contacto: 'Contacto' },
   navLabel: 'Principal',
-  settings: 'Idioma y apariencia',
-  toDark: 'Cambiar a modo oscuro',
-  toLight: 'Cambiar a modo claro',
+  settings: 'Idioma',
   titles: { inicio: 'Luis Carvajal Salazar', 'sobre-mi': 'Sobre mí | Luis Carvajal Salazar' },
   experience: 'Experiencia',
   technologies: 'Tecnologías',
