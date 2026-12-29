@@ -1,18 +1,26 @@
 import { useEffect, useRef, useState } from 'react'
+import { useContent, useLang } from './preferences'
 
 const links = [
-  { id: 'inicio', label: 'Inicio', href: '/#inicio' },
-  { id: 'experiencia', label: 'Experiencia', href: '/#experiencia' },
-  { id: 'proyectos', label: 'Proyectos', href: '/#proyectos' },
-  { id: 'sobre-mi', label: 'Sobre mí', href: '/sobre-mi/' },
-  { id: 'contacto', label: 'Contacto', href: '#contacto' },
-]
+  { id: 'inicio', href: '/#inicio' },
+  { id: 'experiencia', href: '/#experiencia' },
+  { id: 'proyectos', href: '/#proyectos' },
+  { id: 'sobre-mi', href: '/sobre-mi/' },
+  { id: 'contacto', href: '#contacto' },
+] as const
 
 /** Menú fijo que marca la sección visible con un indicador que se desliza. */
 export function Nav({ page }: { page: 'inicio' | 'sobre-mi' }) {
+  const lang = useLang()
+  const { ui } = useContent()
   const [active, setActive] = useState<string>(page)
   const nav = useRef<HTMLElement>(null)
   const [mark, setMark] = useState({ left: 0, width: 0 })
+
+  useEffect(() => {
+    document.documentElement.lang = lang
+    document.title = ui.titles[page]
+  }, [lang, page, ui])
 
   // Al llegar desde la otra página, la sección recién existe cuando React ya dibujó
   useEffect(() => {
@@ -44,14 +52,14 @@ export function Nav({ page }: { page: 'inicio' | 'sobre-mi' }) {
     observer.observe(el)
     measure()
     return () => observer.disconnect()
-  }, [active])
+  }, [active, lang])
 
   return (
-    <nav className={`nav on-${page}`} aria-label="Principal" ref={nav}>
+    <nav className={`nav on-${page}`} aria-label={ui.navLabel} ref={nav}>
       <span className="mark" style={{ width: mark.width, transform: `translateX(${mark.left}px)` }} />
       {links.map((l) => (
         <a key={l.id} href={l.href} aria-current={active === l.id ? 'true' : undefined}>
-          {l.label}
+          {ui.nav[l.id]}
         </a>
       ))}
     </nav>

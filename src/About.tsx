@@ -1,17 +1,20 @@
 import { Contact } from './Contact'
 import { Nav } from './Nav'
-import { about } from './data/profile'
+import { useContent } from './preferences'
+import { Settings } from './Settings'
 
 export function About() {
+  const { about, ui } = useContent()
   return (
     <>
       <Nav page="sobre-mi" />
+      <Settings />
       <main className="about" id="sobre-mi">
         <header className="band">
           <h1>{about.title}</h1>
           <p className="lead">{about.lead}</p>
         </header>
-        <img src={about.image} alt="Luis por pegarle a la pelota en una cancha de polvo de ladrillo, de noche" width="1290" height="556" />
+        <img src={about.image} alt={ui.tennisAlt} width="1290" height="556" />
         <div className="band story">
           {about.story.map((s) => (
             <section key={s.title}>
@@ -31,8 +34,8 @@ export function About() {
             </ul>
           </section>
           <div className="actions">
-            <a className="button" href="/#experiencia">Ver mi experiencia</a>
-            <a className="button plain" href="/#proyectos">Ver proyectos</a>
+            <a className="button" href="/#experiencia">{ui.seeExperience}</a>
+            <a className="button plain" href="/#proyectos">{ui.seeProjects}</a>
           </div>
         </div>
       </main>

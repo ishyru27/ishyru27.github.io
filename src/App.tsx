@@ -1,29 +1,32 @@
 import { Contact } from './Contact'
 import { Nav } from './Nav'
-import { experience, featured, profile, skills, vision } from './data/profile'
+import { useContent } from './preferences'
+import { Settings } from './Settings'
 
 export default function App() {
+  const { experience, featured, profile, skills, ui, vision } = useContent()
   return (
     <>
       <Nav page="inicio" />
+      <Settings />
       <main>
         <section className="hero" id="inicio">
           <h1>
-            <span><b>{profile.firstName}</b></span> <span><b>{profile.lastName}</b></span>
+            {profile.name.map((n) => <span key={n}><b>{n}</b> </span>)}
           </h1>
-          <img className="portrait" src={profile.photo} alt="Luis Carvajal en un estadio de tenis" width="980" height="1130" />
+          <img className="portrait" src={profile.photo} alt={ui.portraitAlt} width="980" height="1130" />
           <div className="pitch">
             <p className="lead">{profile.headline}</p>
             {profile.intro.map((p) => <p key={p}>{p}</p>)}
             <div className="actions">
-              <a className="button" href="#proyectos">Ver proyectos</a>
+              <a className="button" href="#proyectos">{ui.seeProjects}</a>
               <a className="button plain" href={profile.linkedin}>LinkedIn</a>
             </div>
           </div>
         </section>
 
         <section className="band experience" id="experiencia">
-          <h2>Experiencia</h2>
+          <h2>{ui.experience}</h2>
           <ol>
             {experience.map((j) => (
               <li key={j.company} className="rise">
@@ -45,7 +48,7 @@ export default function App() {
               <div>
                 <p className="lead">{featured.summary}</p>
                 <p>{featured.detail}</p>
-                <a className="button" href={featured.url}>Visitar usematchpoint.com</a>
+                <a className="button" href={featured.url}>{ui.visit}</a>
               </div>
             </div>
             <a className="stage" href={featured.url} tabIndex={-1} aria-hidden="true">
@@ -59,7 +62,7 @@ export default function App() {
               <div className="panels">
                 {featured.web.shots.map((s) => (
                   <figure key={s.src} className="rise">
-                    <img src={s.src} alt={`Panel web de Matchpoint: ${s.name.toLowerCase()}`} width="1500" height="938" loading="lazy" />
+                    <img src={s.src} alt={`${ui.webAlt}: ${s.name.toLowerCase()}`} width="1500" height="938" loading="lazy" />
                     <figcaption><strong>{s.name}</strong> {s.text}</figcaption>
                   </figure>
                 ))}
@@ -73,7 +76,7 @@ export default function App() {
               <div className="screens">
                 {featured.app.shots.map((s) => (
                   <figure key={s.src}>
-                    <img src={s.src} alt={`App móvil de Matchpoint: ${s.name.toLowerCase()}`} width="640" height="1391" loading="lazy" />
+                    <img src={s.src} alt={`${ui.appAlt}: ${s.name.toLowerCase()}`} width="640" height="1391" loading="lazy" />
                     <figcaption><strong>{s.name}</strong> {s.text}</figcaption>
                   </figure>
                 ))}
@@ -104,7 +107,7 @@ export default function App() {
         </div>
 
         <section className="band tools" id="tecnologias">
-          <h2>Tecnologías</h2>
+          <h2>{ui.technologies}</h2>
           <dl>
             {skills.map((s) => (
               <div key={s.area} className="rise">

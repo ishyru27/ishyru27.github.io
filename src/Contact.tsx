@@ -1,9 +1,10 @@
-import { profile } from './data/profile'
+import { useContent } from './preferences'
 
 export function Contact() {
+  const { profile, ui } = useContent()
   return (
     <footer className="band contact" id="contacto">
-      <h2>Hablemos</h2>
+      <h2>{ui.contact}</h2>
       <div className="big-links">
         <a href={profile.linkedin}><span>LinkedIn</span></a>
       </div>

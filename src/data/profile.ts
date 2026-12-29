@@ -8,8 +8,7 @@ export type Job = {
 }
 
 export const profile = {
-  firstName: 'Luis',
-  lastName: 'Carvajal',
+  name: ['Luis', 'Carvajal', 'Salazar'],
   photo: '/luis-carvajal-cancha.webp',
   location: 'Villa del Parque, Ciudad Autónoma de Buenos Aires, Argentina',
   headline: 'Full-stack engineer con React, Java, Go y Node.js',
@@ -78,7 +77,7 @@ export const about = {
       title: 'Lo que hago hoy',
       text: [
         'Desarrollo software a medida y he trabajado para grandes empresas.',
-        'Durante cuatro años trabajé en el portal con el que el soporte de Claro atiende a sus clientes. En Ualá trabajé en inversiones: en la app que usa la gente y en la herramienta con la que soporte la acompaña. Me tocó, por ejemplo, el levantamiento del cepo al dólar oficial.',
+        'Durante cuatro años trabajé en el portal que usan los asesores de Claro: cuando alguien llama con un problema, ahí encuentran cómo ayudarlo. En Ualá trabajé en inversiones: en la app que usa la gente y en la herramienta con la que soporte la acompaña. Me tocó, por ejemplo, el levantamiento del cepo al dólar oficial.',
         'También estoy creando Matchpoint, una plataforma para clubes y jugadores de tenis y pádel. Ahí se juntan mi trabajo y el deporte que juego.',
       ],
     },
@@ -119,7 +118,37 @@ export const experience: Job[] = [
     role: 'Full-stack developer para Claro',
     period: 'Septiembre de 2021 a octubre de 2025',
     summary:
-      'Desarrollo del Portal Experiencia al Cliente, una plataforma interna de alto uso para los equipos de soporte. Varios módulos sobre microfrontends con despliegue independiente, entre ellos uno de cobertura que apoya las decisiones diarias de soporte.',
-    tech: ['React', 'Microfrontends'],
+      'Cuando llamas a Claro, el asesor que te atiende trabaja con PEC, el Portal Experiencia al Cliente. Con tu documento o tu número de cliente encuentra todo lo que necesita para ayudarte. Construir ese portal fue mi trabajo principal.',
+    points: [
+      'Web de cobertura: un mapa de antenas y señal, de 2G a 5G, para Argentina, Paraguay y Uruguay.',
+      'Módulos para ver los datos del cliente, todas sus líneas agrupadas y su equipo, a partir del IMEI.',
+      'Next Best Response: reúne la información de varios microservicios y guía al asesor en 11 pasos hasta un diagnóstico.',
+      'Refinanciación, dentro del módulo de cuenta, a la que más tiempo le dediqué: en 7 pasos ofrece al cliente la mejor opción según su deuda. Hecha en Java con Spring Boot.',
+      'Frontend en React con microfrontends: el buscador es la aplicación principal y carga cada módulo con Webpack y Module Federation.',
+      'Una capa de GraphQL que orquesta los servicios en Node.js y Java, además de muchas API para procesos internos.',
+    ],
+    tech: ['Java', 'Spring Boot', 'Node.js', 'GraphQL', 'React', 'Webpack', 'Module Federation'],
   },
 ]
+
+export const ui = {
+  nav: { inicio: 'Inicio', experiencia: 'Experiencia', proyectos: 'Proyectos', 'sobre-mi': 'Sobre mí', contacto: 'Contacto' },
+  navLabel: 'Principal',
+  settings: 'Idioma y apariencia',
+  toDark: 'Cambiar a modo oscuro',
+  toLight: 'Cambiar a modo claro',
+  titles: { inicio: 'Luis Carvajal Salazar', 'sobre-mi': 'Sobre mí | Luis Carvajal Salazar' },
+  experience: 'Experiencia',
+  technologies: 'Tecnologías',
+  contact: 'Hablemos',
+  seeProjects: 'Ver proyectos',
+  seeExperience: 'Ver mi experiencia',
+  visit: 'Visitar usematchpoint.com',
+  portraitAlt: 'Luis Carvajal Salazar en un estadio de tenis',
+  tennisAlt: 'Luis por pegarle a la pelota en una cancha de polvo de ladrillo, de noche',
+  webAlt: 'Panel web de Matchpoint',
+  appAlt: 'App móvil de Matchpoint',
+}
+
+export const es = { profile, featured, vision, about, skills, experience, ui }
+export type Content = typeof es
