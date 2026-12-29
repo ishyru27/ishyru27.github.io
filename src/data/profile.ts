@@ -3,26 +3,20 @@ export type Job = {
   role: string
   period: string
   summary: string
+  points?: string[]
   tech: string[]
-}
-
-export type Course = {
-  name: string
-  school: string
-  year: string
 }
 
 export const profile = {
   firstName: 'Luis',
   lastName: 'Carvajal',
-  photo: '/luis-carvajal.webp',
-  location: 'Buenos Aires, Argentina',
+  photo: '/luis-carvajal-cancha.webp',
+  location: 'Villa del Parque, Ciudad Autónoma de Buenos Aires, Argentina',
   headline: 'Full-stack engineer con React, Java, Go y Node.js',
   intro: [
-    'En Ualá respondí por el frontend de funciones de inversión, desde la integración con los equipos de Go hasta las fallas en producción. Antes trabajé tres años en el portal con el que el soporte de Claro atiende a sus clientes.',
+    'En Ualá trabajé en el frontend y el backend de inversiones: dólar MEP, fondos comunes y dólar oficial. También trabajé cuatro años en el portal con el que el soporte de Claro atiende a sus clientes.',
     'Hoy construyo Matchpoint de punta a punta: API, web y app móvil para clubes de tenis y pádel.',
   ],
-  github: 'https://github.com/ishyru27',
   linkedin: 'https://www.linkedin.com/in/luiscarvajal-dev/',
 }
 
@@ -34,25 +28,25 @@ export const featured = {
   url: 'https://usematchpoint.com/inicio',
   image: '/matchpoint.jpg',
   imageAlt: 'Página de inicio de Matchpoint: «Encontrá rivales. Gestioná tu club.»',
-  parts: [
-    {
-      name: 'Backend',
-      detail: 'API propia, con pruebas y despliegue automatizados.',
-    },
-    {
-      name: 'Web',
-      detail: 'Paneles separados para el club, el profesor, el jugador y el personal.',
-    },
-    {
-      name: 'App móvil',
-      detail: 'Búsqueda de rivales por nivel, partidos, chat y ranking.',
-    },
-  ],
-  shots: [
-    { src: '/matchpoint-app-inicio.jpg', caption: 'Inicio' },
-    { src: '/matchpoint-app-red.jpg', caption: 'Amigos y rivales' },
-    { src: '/matchpoint-app-club.jpg', caption: 'Canchas de un club' },
-  ],
+  web: {
+    title: 'Panel web',
+    text: 'Para trabajar desde la computadora. Cada persona entra con su cuenta y ve solo lo que necesita para su tarea.',
+    shots: [
+      { src: '/matchpoint-club.webp', name: 'El club', text: 'Ve todas las canchas del día en una pantalla: quién reservó, a qué hora y qué falta confirmar.' },
+      { src: '/matchpoint-profesor.webp', name: 'El profesor', text: 'Organiza sus clases, toma asistencia y, si llueve, las suspende desde la misma agenda.' },
+      { src: '/matchpoint-jugador.webp', name: 'El jugador', text: 'Reserva una cancha y sigue sus partidos, sus torneos y sus resultados.' },
+      { src: '/matchpoint-personal.webp', name: 'El personal', text: 'Sabe qué limpiar, en qué orden y cuánto lleva hecho del turno.' },
+    ],
+  },
+  app: {
+    title: 'App móvil',
+    text: 'Para el jugador, en el teléfono. Encuentra con quién jugar y organiza el partido sin llamar al club.',
+    shots: [
+      { src: '/matchpoint-app-inicio.jpg', name: 'Elige cómo jugar', text: 'Con una cancha ya reservada o buscando rival para coordinar.' },
+      { src: '/matchpoint-app-red.jpg', name: 'Desafía a su gente', text: 'Amigos y rivales con su nivel, a un toque de un partido o un mensaje.' },
+      { src: '/matchpoint-app-club.jpg', name: 'Reserva la cancha', text: 'Compara superficies y precios, y reserva su turno.' },
+    ],
+  },
 }
 
 export const vision = {
@@ -68,10 +62,39 @@ export const vision = {
   note: 'Capturas de la app en un emulador, con una cancha de prueba dibujada.',
 }
 
+export const about = {
+  title: 'Me llamo Luis Carvajal Salazar',
+  lead: 'Soy de Venezuela. Nací en Macuto, frente a la playita, y desde 2017 vivo en Argentina. Tengo dos gatos.',
+  image: '/luis-tenis.webp',
+  story: [
+    {
+      title: 'La tecnología, desde pequeño',
+      text: [
+        'Desde pequeño me gustó la tecnología, así que me fui estudiando todo lo referente a ella.',
+        'Empecé con Java y las bases de datos, y seguí con la web, la nube y las apps móviles.',
+      ],
+    },
+    {
+      title: 'Lo que hago hoy',
+      text: [
+        'Desarrollo software a medida y he trabajado para grandes empresas.',
+        'Durante cuatro años trabajé en el portal con el que el soporte de Claro atiende a sus clientes. En Ualá trabajé en inversiones: en la app que usa la gente y en la herramienta con la que soporte la acompaña. Me tocó, por ejemplo, el levantamiento del cepo al dólar oficial.',
+        'También estoy creando Matchpoint, una plataforma para clubes y jugadores de tenis y pádel. Ahí se juntan mi trabajo y el deporte que juego.',
+      ],
+    },
+  ],
+  hobbiesTitle: 'Cuando cierro la computadora',
+  hobbies: [
+    { name: 'Tenis', text: 'Juego como amateur, a nivel intermedio. El de la foto soy yo.' },
+    { name: 'Ajedrez', text: 'Otro juego de uno contra uno, pero sentado.' },
+    { name: 'Música y deporte', text: 'Los dos me acompañan en el tiempo libre.' },
+  ],
+}
+
 export const skills = [
   { area: 'Backend', items: ['Java y Spring Boot', 'Go', 'Node.js y TypeScript', 'NestJS y Express', 'REST y GraphQL'] },
   { area: 'Web y móvil', items: ['React y Next.js', 'Microfrontends', 'Module Federation', 'React Native', 'Android con Kotlin'] },
-  { area: 'Nube y despliegue', items: ['AWS Lambda, SQS y Cognito', 'Terraform', 'Docker y OpenShift', 'Jenkins', 'CloudWatch y Grafana'] },
+  { area: 'Nube y despliegue', items: ['AWS Lambda, SQS, SNS y Cognito', 'Terraform', 'Docker y OpenShift', 'Jenkins', 'CloudWatch y Grafana'] },
   { area: 'Bases de datos', items: ['PostgreSQL', 'DynamoDB', 'Oracle'] },
 ]
 
@@ -79,26 +102,24 @@ export const experience: Job[] = [
   {
     company: 'Ualá',
     role: 'Full-stack engineer en Wealth (inversiones)',
-    period: 'Septiembre de 2024 a noviembre de 2026',
+    period: 'Octubre de 2024 a noviembre de 2026',
     summary:
-      'Funcionalidades de inversión para la app de clientes y las herramientas internas de soporte. Responsable de la entrega frontend en una arquitectura de microfrontends, en coordinación con los equipos que construyen los servicios en Go sobre AWS.',
-    tech: ['React', 'TypeScript', 'Webpack', 'Module Federation'],
+      'Trabajé en las inversiones de Ualá desde los dos lados: la app que usan los clientes y la herramienta interna con la que soporte las opera.',
+    points: [
+      'Frontend de la herramienta interna, con módulos para operar el dólar MEP, administrar fondos comunes de inversión y seguir la posición monetaria del día.',
+      'Alta y baja de productos de inversión en tiempo real.',
+      'Backend en Go y Java para la app móvil y para la herramienta interna, con mensajería en SQS y SNS y alertas en Grafana.',
+      'Cambios en dólar oficial por el levantamiento del cepo, y colaboración en el lanzamiento de Plus.',
+      'Preparación de la herramienta interna para que otros equipos pudieran sumarse.',
+    ],
+    tech: ['Go', 'Java', 'React', 'TypeScript', 'Module Federation', 'AWS SQS y SNS', 'Grafana'],
   },
   {
     company: 'Weplan Latam',
     role: 'Full-stack developer para Claro',
-    period: 'Septiembre de 2021 a septiembre de 2024',
+    period: 'Septiembre de 2021 a octubre de 2025',
     summary:
       'Desarrollo del Portal Experiencia al Cliente, una plataforma interna de alto uso para los equipos de soporte. Varios módulos sobre microfrontends con despliegue independiente, entre ellos uno de cobertura que apoya las decisiones diarias de soporte.',
     tech: ['React', 'Microfrontends'],
   },
-]
-
-export const courses: Course[] = [
-  { name: 'Nest: desarrollo backend escalable con Node', school: 'DevTalles', year: '2024' },
-  { name: 'Fundamentos de TypeScript', school: 'Platzi', year: '2022' },
-  { name: 'Java Full Stack', school: 'Codo a Codo', year: '2020' },
-  { name: 'Introducción a bases de datos y SQL', school: 'EducacionIT', year: '2019' },
-  { name: 'Programación orientada a objetos', school: 'Codo a Codo', year: '2018' },
-  { name: 'Java para no programadores', school: 'EducacionIT', year: '2018' },
 ]

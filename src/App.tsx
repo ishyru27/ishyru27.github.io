@@ -1,16 +1,17 @@
+import { Contact } from './Contact'
 import { Nav } from './Nav'
-import { courses, experience, featured, profile, skills, vision } from './data/profile'
+import { experience, featured, profile, skills, vision } from './data/profile'
 
 export default function App() {
   return (
     <>
-      <Nav />
+      <Nav page="inicio" />
       <main>
         <section className="hero" id="inicio">
           <h1>
             <span><b>{profile.firstName}</b></span> <span><b>{profile.lastName}</b></span>
           </h1>
-          <img className="portrait" src={profile.photo} alt="" width="800" height="668" />
+          <img className="portrait" src={profile.photo} alt="Luis Carvajal en un estadio de tenis" width="980" height="1130" />
           <div className="pitch">
             <p className="lead">{profile.headline}</p>
             {profile.intro.map((p) => <p key={p}>{p}</p>)}
@@ -30,6 +31,7 @@ export default function App() {
                 <h3>{j.company}</h3>
                 <p className="role">{j.role}</p>
                 <p>{j.summary}</p>
+                {j.points && <ul className="points">{j.points.map((p) => <li key={p}>{p}</li>)}</ul>}
                 <ul className="tags">{j.tech.map((t) => <li key={t}>{t}</li>)}</ul>
               </li>
             ))}
@@ -49,21 +51,33 @@ export default function App() {
             <a className="stage" href={featured.url} tabIndex={-1} aria-hidden="true">
               <img src={featured.image} alt="" width="1440" height="750" loading="lazy" />
             </a>
-            <ul className="parts">
-              {featured.parts.map((part) => (
-                <li key={part.name} className="rise">
-                  <h3>{part.name}</h3>
-                  <p>{part.detail}</p>
-                </li>
-              ))}
-            </ul>
-            <div className="screens">
-              {featured.shots.map((s) => (
-                <figure key={s.src}>
-                  <img src={s.src} alt={`App de Matchpoint: ${s.caption.toLowerCase()}`} width="640" height="1391" loading="lazy" />
-                  <figcaption>{s.caption}</figcaption>
-                </figure>
-              ))}
+            <div className="product">
+              <div className="split">
+                <h3>{featured.web.title}</h3>
+                <p>{featured.web.text}</p>
+              </div>
+              <div className="panels">
+                {featured.web.shots.map((s) => (
+                  <figure key={s.src} className="rise">
+                    <img src={s.src} alt={`Panel web de Matchpoint: ${s.name.toLowerCase()}`} width="1500" height="938" loading="lazy" />
+                    <figcaption><strong>{s.name}</strong> {s.text}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+            <div className="product">
+              <div className="split">
+                <h3>{featured.app.title}</h3>
+                <p>{featured.app.text}</p>
+              </div>
+              <div className="screens">
+                {featured.app.shots.map((s) => (
+                  <figure key={s.src}>
+                    <img src={s.src} alt={`App móvil de Matchpoint: ${s.name.toLowerCase()}`} width="640" height="1391" loading="lazy" />
+                    <figcaption><strong>{s.name}</strong> {s.text}</figcaption>
+                  </figure>
+                ))}
+              </div>
             </div>
           </section>
 
@@ -100,28 +114,9 @@ export default function App() {
             ))}
           </dl>
         </section>
-
-        <section className="band courses">
-          <h2>Cursos</h2>
-          <ul>
-            {courses.map((c) => (
-              <li key={c.name}>
-                <span>{c.name}</span>
-                <span className="soft">{c.school}, {c.year}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
       </main>
 
-      <footer className="band contact" id="contacto">
-        <h2>Hablemos</h2>
-        <div className="big-links">
-          <a href={profile.linkedin}><span>LinkedIn</span></a>
-          <a href={profile.github}><span>GitHub</span></a>
-        </div>
-        <p className="soft">{profile.location}</p>
-      </footer>
+      <Contact />
     </>
   )
 }
